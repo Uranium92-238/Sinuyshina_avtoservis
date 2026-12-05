@@ -98,16 +98,16 @@
                             
                             <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
                                 
-                                <TextBlock Text="{Binding OldCost, StringFormat={}{0:0} руб.}" FontSize="20" TextDecorations="Strikethrough" Foreground="Gray" Margin="0,0,10,0"/>
-                               
-                                <TextBlock Text="{Binding NewCost, StringFormat={}{0:0} руб.}" FontSize="20" FontWeight="Bold"/>
+                                <TextBlock Text="{Binding OldCost, StringFormat={}{0} руб., TargetNullValue=''}" FontSize="20" TextDecorations="Strikethrough" Foreground="Gray" Margin="0,0,10,0"/>
+
+                                <TextBlock Text="{Binding NewCost, StringFormat={}{0:0} руб., TargetNullValue=''}" FontSize="20" FontWeight="Bold"/>
                             </StackPanel>
 
                             <!-- Длительность -->
                             <TextBlock Text="{Binding Duration, StringFormat=Длительность: {0} мин.}" FontSize="16"/>
 
                             <!-- Скидка -->
-                            <TextBlock Text="{Binding Discount, StringFormat=*скидка {0} %}" FontSize="16" Margin="0,5,0,10"/>
+                            <TextBlock Text="{Binding Discount, StringFormat=*скидка {0:0} %, TargetNullValue=''}" FontSize="16" Margin="0,5,0,10"/>
 
                             <!-- Кнопки -->
                             <StackPanel Orientation="Horizontal">

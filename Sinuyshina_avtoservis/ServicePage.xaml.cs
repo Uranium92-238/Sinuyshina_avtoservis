@@ -121,27 +121,27 @@ namespace Sinuyshina_avtoservis
 
             if(ComboType.SelectedIndex==0)
             {
-                currentServices = currentServices.Where(p => ( p.Discount >= 0 && p.Discount <= 100)).ToList();
+                currentServices = currentServices.Where(p => p.Discount == null || ( p.Discount >= 0 && p.Discount <= 100)).ToList();
             }
             if(ComboType.SelectedIndex==1)
             {
-                currentServices = currentServices.Where(p => ( p.Discount >= 0 && p.Discount < 0.05)).ToList();
+                currentServices = currentServices.Where(p => ( p.Discount >= 0 && p.Discount < 5)).ToList();
             }
             if(ComboType.SelectedIndex==2)
             {
-                currentServices = currentServices.Where(p => (p.Discount >= 0.05 && p.Discount < 0.15)).ToList();
+                currentServices = currentServices.Where(p => (p.Discount >= 5 && p.Discount < 15)).ToList();
             }
             if (ComboType.SelectedIndex == 3)
             {
-                currentServices = currentServices.Where(p => (p.Discount >= 0.15 && p.Discount < 0.3)).ToList();
+                currentServices = currentServices.Where(p => (p.Discount >= 15 && p.Discount < 30)).ToList();
             }
             if (ComboType.SelectedIndex == 4)
             {
-                currentServices = currentServices.Where(p => (p.Discount >= 0.3 && p.Discount < 0.7)).ToList();
+                currentServices = currentServices.Where(p => (p.Discount >= 30 && p.Discount < 70)).ToList();
             }
             if (ComboType.SelectedIndex == 5)
             {
-                currentServices = currentServices.Where(p => (p.Discount >= 0.7 && p.Discount < 1)).ToList();
+                currentServices = currentServices.Where(p => (p.Discount >= 70 && p.Discount < 1)).ToList();
             }
 
             currentServices = currentServices.Where(p => p.Title.ToLower().Contains(TBoxSearch.Text.ToLower())).ToList();
@@ -198,6 +198,7 @@ namespace Sinuyshina_avtoservis
                     .Where(p => p.State == System.Data.Entity.EntityState.Modified || p.State == System.Data.Entity.EntityState.Unchanged)
                     .ToList()
                     .ForEach(p => p.Reload());
+
                 /*Sinuyshina_avtoservisEntities.GetContext().ChangeTracker.Entries().ToList().ForEach(p => p.Reload());
                 ServiceListView.ItemsSource = Sinuyshina_avtoservisEntities.GetContext().Service.ToList();*/
             }
@@ -254,10 +255,10 @@ namespace Sinuyshina_avtoservis
             ChangePage(2, null);
         }
 
-        private void SingUpButton_Click(object sender, RoutedEventArgs e)
-        {
-            Manager.MainFrame.Navigate(new SingUpPage((sender as Button).DataContext as Service));
-        }
+        //private void SingUpButton_Click(object sender, RoutedEventArgs e)
+        //{
+        //    Manager.MainFrame.Navigate(new SingUpPage((sender as Button).DataContext as Service));
+        //}
 
         private void SignUpButton_Click(object sender, RoutedEventArgs e)
         {

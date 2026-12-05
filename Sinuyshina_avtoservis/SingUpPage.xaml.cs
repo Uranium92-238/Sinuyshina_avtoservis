@@ -48,6 +48,7 @@ namespace Sinuyshina_avtoservis
                 errors.AppendLine("Укажите дату услуги");
             if (string.IsNullOrWhiteSpace(TBStart.Text))
                 errors.AppendLine("Укажите время начала услуги");
+            
 
             if (errors.Length > 0)
             {

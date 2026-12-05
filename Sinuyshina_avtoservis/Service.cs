@@ -12,6 +12,7 @@ namespace Sinuyshina_avtoservis
     using System;
     using System.Collections.Generic;
     using System.Windows.Media;
+
     public partial class Service
     {
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
@@ -26,15 +27,15 @@ namespace Sinuyshina_avtoservis
         public string MainImagePath { get; set; }
         public int Duration { get; set; }
         public decimal Cost { get; set; }
-        public double Discount { get; set; }
-        public string Description { get; set; }
+        public Nullable<double> Discount { get; set; }
 
+        public string Description { get; set; }
         public string OldCost
         {
             get
             {
-                if (Discount > 0) return Cost.ToString();
-                else return "";
+                if (Discount > 0 && Discount != null) return Cost.ToString("0");
+                else return null;
             }
         }
 
@@ -42,8 +43,41 @@ namespace Sinuyshina_avtoservis
         {
             get
             {
-                if (Discount > 0) return ((decimal)Cost - (decimal)Cost * (decimal)Discount / 100);
-                else return (decimal)Cost;
+                if (Discount != null && Discount > 0)
+                {
+                    // Универсальная проверка: если скидка 0.05, делаем её 5
+                    decimal discountPercent = (decimal)Discount;
+                    if (discountPercent <= 1) discountPercent *= 100;
+
+                    // Считаем новую цену
+                    decimal finalPrice = (decimal)Cost - ((decimal)Cost * discountPercent / 100);
+                    return finalPrice; // Возвращаем ЧИСЛО, без текста!
+                }
+                else
+                {
+                    return (decimal)Cost; // Возвращаем ЧИСЛО
+                }
+                //if (Discount != null && Discount > 0)
+                //{
+                //    // ВАЖНО: если в базе скидка хранится как 0.05 (5%), то делить на 100 не нужно!
+                //    // Если скидка хранится как 5, то нужно делить на 100.
+                //    // Давай сделаем универсально: если скидка меньше 1, значит это дробь (0.05), умножаем на 100 для процентов.
+                //    decimal discountPercent = (decimal)Discount;
+                //    if (discountPercent <= 1) discountPercent *= 100;
+
+                //    decimal finalPrice = (decimal)Cost - ((decimal)Cost * discountPercent / 100);
+                //    return finalPrice.ToString("0") + " руб.";
+                //}
+                //else
+                //{
+                //    // Если скидки нет, просто выводим цену
+                //    return Cost.ToString("0");
+                //}
+                // Проверяем, что скидка не null и больше нуля
+                //if (Discount != null && Discount > 0)
+                //    return ((decimal)Cost - (decimal)Cost * (decimal)Discount) / 100;////////
+                //else
+                //    return (decimal)Cost;
             }
         }
 
@@ -51,7 +85,7 @@ namespace Sinuyshina_avtoservis
         {
             get
             {
-                if (Discount > 0) return (SolidColorBrush)new BrushConverter().ConvertFromString("LightGreen");
+                if (Discount > 0 && Discount != null) return (SolidColorBrush)new BrushConverter().ConvertFromString("LightGreen");
                 else return (SolidColorBrush)new BrushConverter().ConvertFromString("White");
             }
         }

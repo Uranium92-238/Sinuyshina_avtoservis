@@ -40,56 +40,86 @@ namespace Sinuyshina_avtoservis
                 errors.AppendLine("Укажите название услуги");
             if (_currentService.Cost == 0)
                 errors.AppendLine("Укажите стоимость услуги");
-            if (_currentService.Discount == 0)
+            if (_currentService.Discount == null)
                 errors.AppendLine("Укажите скидку");
             if (_currentService.Duration==0)//string.IsNullOrWhiteSpace(_currentServise.Duration))
                 errors.AppendLine("Укажите длительность услуги");
-            if (_currentService.Duration > 240)
-                errors.AppendLine("Длительность не может быть больше 240 минут");
-            if (_currentService.Discount < 0 || _currentService.Discount > 100)
+            if (_currentService.Duration > 240 || _currentService.Duration <= 0)
+                errors.AppendLine("Длительность не может быть больше 240 минут и меньше либо равна 0 минут");
+            if (_currentService.Discount < 0 || _currentService.Discount > 100 )
                 errors.AppendLine("Укажите скиддку от 0 до 100");
             if(errors.Length > 0)
             {
                 MessageBox.Show(errors.ToString());
                 return;
             }
-           
-            var allServices = Синюшина_АвтосервисEntities.GetContext().Service.ToList();
-            allServices = allServices.Where(p => p.Title == _currentService.Title).ToList();
 
-            if (allServices.Count == 0)
-            {
-                
-                if (_currentService.ID == 0) Синюшина_АвтосервисEntities.GetContext().Service.Add(_currentService);
-                try 
-                { Синюшина_АвтосервисEntities.GetContext().SaveChanges();
-                    MessageBox.Show("Информация сохранена");
-                    Manager.MainFrame.GoBack();
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show(ex.Message.ToString());
-                }
-}
-            else
+            // Создаем ОДИН контекст базы данных для всего метода
+            var context = Синюшина_АвтосервисEntities.GetContext();
+            var allServices = context.Service.ToList();
+
+            // Проверка на дубликаты (не учитываем саму себя при редактировании)
+            var duplicate = allServices.FirstOrDefault(p => p.Title == _currentService.Title && p.ID != _currentService.ID);
+
+            if (duplicate != null)
             {
                 MessageBox.Show("Уже существует такая услуга");
+                return;
             }
-           
-            if (_currentService.ID == 0)
-                Синюшина_АвтосервисEntities.GetContext().Service.Add(_currentService);//
 
-            
+            // Если это новая услуга - добавляем
+            if (_currentService.ID == 0)
+            {
+                context.Service.Add(_currentService);
+            }
+
             try
             {
-                Синюшина_АвтосервисEntities.GetContext().SaveChanges();
-                MessageBox.Show("информация сохранена");
+                context.SaveChanges(); // Сохраняем в БД через тот же контекст
+                MessageBox.Show("Информация сохранена");
                 Manager.MainFrame.GoBack();
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message.ToString());
+                MessageBox.Show("Ошибка БД: " + ex.Message.ToString());
             }
+
+            //            var allServices = Синюшина_АвтосервисEntities.GetContext().Service.ToList();
+            //            allServices = allServices.Where(p => p.Title == _currentService.Title).ToList();
+
+            //            if (allServices.Count == 0)
+            //            {
+
+            //                if (_currentService.ID == 0) Синюшина_АвтосервисEntities.GetContext().Service.Add(_currentService);
+            //                try 
+            //                { Синюшина_АвтосервисEntities.GetContext().SaveChanges();
+            //                    MessageBox.Show("Информация сохранена");
+            //                    Manager.MainFrame.GoBack();
+            //                }
+            //                catch (Exception ex)
+            //                {
+            //                    MessageBox.Show(ex.Message.ToString());
+            //                }
+            //}
+            //            else
+            //            {
+            //                MessageBox.Show("Уже существует такая услуга");
+            //            }
+
+            //if (_currentService.ID == 0)
+            //    Синюшина_АвтосервисEntities.GetContext().Service.Add(_currentService);//
+
+
+            //try
+            //{
+            //    Синюшина_АвтосервисEntities.GetContext().SaveChanges();
+            //    MessageBox.Show("информация сохранена");
+            //    Manager.MainFrame.GoBack();
+            //}
+            //catch (Exception ex)
+            //{
+            //    MessageBox.Show(ex.Message.ToString());
+            //}
         }
     }
 }

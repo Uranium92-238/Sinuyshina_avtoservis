@@ -14,8 +14,7 @@ namespace Sinuyshina_avtoservis
     using System.Data.Entity.Infrastructure;
     using System.Data.Entity.Core.Objects;
     using System.Linq;
-    using System.Security.Cryptography.X509Certificates;
-
+    
     public partial class Синюшина_АвтосервисEntities : DbContext
     {
         private static Синюшина_АвтосервисEntities _context;
