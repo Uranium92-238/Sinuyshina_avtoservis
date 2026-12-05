@@ -21,44 +21,68 @@ namespace Sinuyshina_avtoservis
     public partial class AddEditPage : Page
     {
         //добавим новое поле, которое будет хранить в себе экземпляр добавляемого сервиса
-        private Service _currentServise = new Service();
+        private Service _currentService = new Service();
         public AddEditPage(Service SelectedService)
         {
             InitializeComponent();
 
             if (SelectedService != null)
-                _currentServise = SelectedService;
+                _currentService = SelectedService;
             //При инициализации установим DataContext страницы — этот созданный объект.
-            DataContext = _currentServise;
+            DataContext = _currentService;
         }
 
         private void SaveButton_Click(object sender, RoutedEventArgs e)
         {
             StringBuilder errors = new StringBuilder();
 
-            if (string.IsNullOrWhiteSpace(_currentServise.Title))
+            if (string.IsNullOrWhiteSpace(_currentService.Title))
                 errors.AppendLine("Укажите название услуги");
-            if (_currentServise.Cost == 0)
+            if (_currentService.Cost == 0)
                 errors.AppendLine("Укажите стоимость услуги");
-            if (_currentServise.Discount == 0)
+            if (_currentService.Discount == 0)
                 errors.AppendLine("Укажите скидку");
-            if (string.IsNullOrWhiteSpace(_currentServise.Duration))
+            if (_currentService.Duration==0)//string.IsNullOrWhiteSpace(_currentServise.Duration))
                 errors.AppendLine("Укажите длительность услуги");
-            
+            if (_currentService.Duration > 240)
+                errors.AppendLine("Длительность не может быть больше 240 минут");
+            if (_currentService.Discount < 0 || _currentService.Discount > 100)
+                errors.AppendLine("Укажите скиддку от 0 до 100");
             if(errors.Length > 0)
             {
                 MessageBox.Show(errors.ToString());
                 return;
             }
+           
+            var allServices = Синюшина_АвтосервисEntities.GetContext().Service.ToList();
+            allServices = allServices.Where(p => p.Title == _currentService.Title).ToList();
 
-            //добавить в контекст текущие знакчения услуги
-            if (_currentServise.ID == 0)
-                Sinuyshina_avtoservisEntities.GetContext().Service.Add(_currentServise);
+            if (allServices.Count == 0)
+            {
+                
+                if (_currentService.ID == 0) Синюшина_АвтосервисEntities.GetContext().Service.Add(_currentService);
+                try 
+                { Синюшина_АвтосервисEntities.GetContext().SaveChanges();
+                    MessageBox.Show("Информация сохранена");
+                    Manager.MainFrame.GoBack();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.Message.ToString());
+                }
+}
+            else
+            {
+                MessageBox.Show("Уже существует такая услуга");
+            }
+           
+            if (_currentService.ID == 0)
+                Синюшина_АвтосервисEntities.GetContext().Service.Add(_currentService);//
 
-            //сохранить изменнения, если никаких ошибок не получилось
+            
             try
             {
-                Sinuyshina_avtoservisEntities.GetContext().SaveChanges();
+                Синюшина_АвтосервисEntities.GetContext().SaveChanges();
                 MessageBox.Show("информация сохранена");
                 Manager.MainFrame.GoBack();
             }

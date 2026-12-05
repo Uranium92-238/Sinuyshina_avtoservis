@@ -110,22 +110,22 @@ namespace Sinuyshina_avtoservis
         public ServicePage()
         {
             InitializeComponent(); 
-            var currentServices = Sinuyshina_avtoservisEntities.GetContext().Service.ToList();
+            var currentServices = Синюшина_АвтосервисEntities.GetContext().Service.ToList();
             ServiceListView.ItemsSource = currentServices;
             ComboType.SelectedIndex = 0;
             UpdateServices();
         }
         private void UpdateServices()
         {
-            var currentServices = Sinuyshina_avtoservisEntities.GetContext().Service.ToList();
+            var currentServices = Синюшина_АвтосервисEntities.GetContext().Service.ToList();
 
             if(ComboType.SelectedIndex==0)
             {
-                currentServices = currentServices.Where(p => (p.Discount == null || p.Discount >= 0 && p.Discount <= 100)).ToList();
+                currentServices = currentServices.Where(p => ( p.Discount >= 0 && p.Discount <= 100)).ToList();
             }
             if(ComboType.SelectedIndex==1)
             {
-                currentServices = currentServices.Where(p => (p.Discount == null || p.Discount >= 0 && p.Discount < 0.05)).ToList();
+                currentServices = currentServices.Where(p => ( p.Discount >= 0 && p.Discount < 0.05)).ToList();
             }
             if(ComboType.SelectedIndex==2)
             {
@@ -151,7 +151,7 @@ namespace Sinuyshina_avtoservis
             }
             if(RButtonUp.IsChecked.Value)
             {
-                currentServices = currentServices.OrderBy(p => p.Cost).ToList();
+                currentServices = currentServices.OrderBy(p => p.Cost).ToList(); 
             }
             ServiceListView.ItemsSource = currentServices;
             TableList = currentServices;
@@ -194,8 +194,12 @@ namespace Sinuyshina_avtoservis
         {
             if(Visibility == Visibility.Visible)
             {
-                Sinuyshina_avtoservisEntities.GetContext().ChangeTracker.Entries().ToList().ForEach(p => p.Reload());
-                ServiceListView.ItemsSource = Sinuyshina_avtoservisEntities.GetContext().Service.ToList();
+                Синюшина_АвтосервисEntities.GetContext().ChangeTracker.Entries()
+                    .Where(p => p.State == System.Data.Entity.EntityState.Modified || p.State == System.Data.Entity.EntityState.Unchanged)
+                    .ToList()
+                    .ForEach(p => p.Reload());
+                /*Sinuyshina_avtoservisEntities.GetContext().ChangeTracker.Entries().ToList().ForEach(p => p.Reload());
+                ServiceListView.ItemsSource = Sinuyshina_avtoservisEntities.GetContext().Service.ToList();*/
             }
             UpdateServices();
         }
@@ -206,7 +210,7 @@ namespace Sinuyshina_avtoservis
             var currentService = (sender as Button).DataContext as Service;
 
             //проверка на возможность удаления
-            var currentClientServices = Sinuyshina_avtoservisEntities.GetContext().ClientService.ToList();
+            var currentClientServices = Синюшина_АвтосервисEntities.GetContext().ClientService.ToList();
             currentClientServices = currentClientServices.Where(p => p.ServiceID == currentService.ID).ToList();
 
             if (currentClientServices.Count != 0) //если есть записи на этот сервис
@@ -218,10 +222,10 @@ namespace Sinuyshina_avtoservis
                 {
                     try
                     {
-                        Sinuyshina_avtoservisEntities.GetContext().Service.Remove(currentService);
-                        Sinuyshina_avtoservisEntities.GetContext().SaveChanges();
+                        Синюшина_АвтосервисEntities.GetContext().Service.Remove(currentService);
+                        Синюшина_АвтосервисEntities.GetContext().SaveChanges();
                         // выведем в листвью изменённую таблицу Сервис
-                        ServiceListView.ItemsSource = Sinuyshina_avtoservisEntities.GetContext().Service.ToList();
+                        ServiceListView.ItemsSource = Синюшина_АвтосервисEntities.GetContext().Service.ToList();
                         //чтобы применились фильтры и поиск
                         UpdateServices();
                     }
@@ -248,6 +252,17 @@ namespace Sinuyshina_avtoservis
         private void RightDirButton_Click(object sender, RoutedEventArgs e)
         {
             ChangePage(2, null);
+        }
+
+        private void SingUpButton_Click(object sender, RoutedEventArgs e)
+        {
+            Manager.MainFrame.Navigate(new SingUpPage((sender as Button).DataContext as Service));
+        }
+
+        private void SignUpButton_Click(object sender, RoutedEventArgs e)
+        {
+            // Открываем страницу записи и передаем выбранную услугу
+            Manager.MainFrame.Navigate(new SingUpPage((sender as Button).DataContext as Service));
         }
     }
 
