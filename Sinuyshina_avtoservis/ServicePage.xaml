@@ -93,22 +93,38 @@
                         <StackPanel Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center">
 
                             
-                            <TextBlock Text="{Binding Title}" FontSize="20" TextWrapping="Wrap" FontWeight="Bold" Margin="0,0,0,5"/>
+                            <TextBlock Text="{Binding Title}" FontSize="20" TextWrapping="Wrap"  Margin="0,0,0,5"/>
 
                             
                             <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
                                 
                                 <TextBlock Text="{Binding OldCost, StringFormat={}{0} руб., TargetNullValue=''}" FontSize="20" TextDecorations="Strikethrough" Foreground="Gray" Margin="0,0,10,0"/>
 
-                                <TextBlock Text="{Binding NewCost, StringFormat={}{0:0} руб., TargetNullValue=''}" FontSize="20" FontWeight="Bold"/>
+                                <TextBlock Text="{Binding NewCost, StringFormat={}{0:0} руб., TargetNullValue=''}" FontSize="20" />
                             </StackPanel>
 
                             <!-- Длительность -->
                             <TextBlock Text="{Binding Duration, StringFormat=Длительность: {0} мин.}" FontSize="16"/>
 
                             <!-- Скидка -->
-                            <TextBlock Text="{Binding Discount, StringFormat=*скидка {0:0} %, TargetNullValue=''}" FontSize="16" Margin="0,5,0,10"/>
+                            <!--<TextBlock Text="{Binding Discount, StringFormat=*скидка {0:0} %, TargetNullValue=''}" FontSize="16" Margin="0,5,0,10"/>-->
+                            <StackPanel Orientation="Horizontal" Margin="0,5,0,10">
+                                <StackPanel.Style>
+                                    <Style TargetType="StackPanel">
+                                        <!-- По умолчанию видим -->
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                        <Style.Triggers>
+                                            <!-- Если свойство DiscountText пустое, прячем весь блок -->
+                                            <DataTrigger Binding="{Binding DiscountText}" Value="">
+                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </StackPanel.Style>
 
+                                <TextBlock Text="*скидка " FontSize="16"/>
+                                <TextBlock Text="{Binding DiscountText}" FontSize="16" />
+                            </StackPanel>
                             <!-- Кнопки -->
                             <StackPanel Orientation="Horizontal">
                                 <Button Name="EditButton" Content="редактировать" Margin="2" Click="EditButton_Click"/>

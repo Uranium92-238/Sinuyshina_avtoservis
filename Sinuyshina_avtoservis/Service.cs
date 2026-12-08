@@ -38,6 +38,34 @@ namespace Sinuyshina_avtoservis
                 else return null;
             }
         }
+        public int DiscountInt
+        {
+            get
+            {
+                if (!Discount.HasValue || Discount.Value == 0)
+                    return 0;
+                return (int)(Discount * 100);
+            }
+            set
+            {
+                Discount = value / 100.0;
+            }
+        }
+        public string DiscountText
+        {
+            get
+            {
+                // Если скидки нет, возвращаем пустую строку
+                if (Discount == null || Discount <= 0) return "";
+
+                // Универсальная проверка: если 0.25 -> делаем 25
+                decimal discountPercent = (decimal)Discount;
+                if (discountPercent <= 1) discountPercent *= 100;
+
+                // Округляем до целого и возвращаем текст
+                return $"{Math.Round(discountPercent)} %";
+            }
+        }
 
         public decimal NewCost
         {

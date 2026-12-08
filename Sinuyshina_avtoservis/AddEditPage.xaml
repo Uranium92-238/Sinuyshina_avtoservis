@@ -6,7 +6,7 @@
       xmlns:local="clr-namespace:Sinuyshina_avtoservis"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
-      Title="AddEditPage">
+      Title="AddEditPage" FontFamily="Tw Cen MT">
 
     <Grid>
         <Grid.ColumnDefinitions>
@@ -36,7 +36,7 @@
         <TextBox Grid.Column="1" Grid.Row="2" Height="30" Width="200"
                  HorizontalAlignment="Left" Text="{Binding Duration}" ></TextBox>
         <TextBox Grid.Column="1" Grid.Row="3" Height="30" Width="200"
-                 HorizontalAlignment="Left" Text="{Binding Discount}" ></TextBox>
+                 HorizontalAlignment="Left" Text="{Binding DiscountInt, UpdateSourceTrigger=PropertyChanged}" ></TextBox>
         
         <Button Name="SaveButton" Content="Сохранить" Grid.Row="4"
                 Grid.Column="0" Grid.ColumnSpan="2" Click="SaveButton_Click"></Button>
